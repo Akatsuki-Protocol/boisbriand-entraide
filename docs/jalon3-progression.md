@@ -1,20 +1,20 @@
 # Jalon 3 · Lire la progression dans Git
 
-Complément du 12 décembre 2026. Le point de départ retenu est la révision de J2 c65aa33, le 3 décembre. La chronologie archivée de main se termine à [1f8d5b3](https://github.com/AlexyaSnow/boisbriand-entraide/commit/1f8d5b374ea743c776a9b1285e958ad79f29b151) le 9 décembre. Les dates suivent le fuseau des auteurs. Les fusions sont comptées séparément des commits de branche.
+Complément du 12 décembre 2026. Le point de départ retenu est la révision de J2 c65aa33, le 3 décembre. La chronologie archivée de main se termine à [1f8d5b3](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/1f8d5b374ea743c776a9b1285e958ad79f29b151) le 9 décembre. Les dates suivent le fuseau des auteurs. Les fusions sont comptées séparément des commits de branche.
 
 ## Du problème initial à la validation
 
 | PR | Branche | Commits de branche | Fichiers listés | Lignes ajoutées / retirées | Fusion | Ouverture → fusion |
 |---|---|---:|---:|---:|---|---:|
-| [#16](https://github.com/AlexyaSnow/boisbriand-entraide/pull/16) | feat/maintenance-autonome | 9 | 20 | +740 / −9 | [dc41101](https://github.com/AlexyaSnow/boisbriand-entraide/commit/dc4110147eba3220305a5b6e67c4f7fedadf82b9) | 148 s |
-| [#17](https://github.com/AlexyaSnow/boisbriand-entraide/pull/17) | feat/performance-medias | 3 | 7 | +189 / −11 | [d7af14c](https://github.com/AlexyaSnow/boisbriand-entraide/commit/d7af14ca811134a4e5f74dc8756104e361679c30) | 60 s |
-| [#18](https://github.com/AlexyaSnow/boisbriand-entraide/pull/18) | feat/recherche-annonces | 5 | 10 | +822 / −6 | [9ca37a7](https://github.com/AlexyaSnow/boisbriand-entraide/commit/9ca37a7223246e8c5bc04209b1a17153b36de481) | 67 s |
-| [#19](https://github.com/AlexyaSnow/boisbriand-entraide/pull/19) | fix/finalisation-maintenance | 4 | 17 | +559 / −6 | [b16cb4c](https://github.com/AlexyaSnow/boisbriand-entraide/commit/b16cb4cc6424c5cb0e03bcb072ab45934011512d) | 19 s |
-| [#20](https://github.com/AlexyaSnow/boisbriand-entraide/pull/20) | docs/bilan-maintenance | 1 | 2 | +126 / −0 | [2b80615](https://github.com/AlexyaSnow/boisbriand-entraide/commit/2b80615d032685661e705b4fe1b8a18c35256f2a) | 12 s |
-| [#21](https://github.com/AlexyaSnow/boisbriand-entraide/pull/21) | fix/hydratation-accueil | 5 | 9 | +182 / −91 | [0bb133c](https://github.com/AlexyaSnow/boisbriand-entraide/commit/0bb133cc1d5392973b37d38c9770e167a78a2b81) | 74 s |
-| [#22](https://github.com/AlexyaSnow/boisbriand-entraide/pull/22) | feat/seo-pwa | 1 | 14 | +269 / −0 | [63e7dde](https://github.com/AlexyaSnow/boisbriand-entraide/commit/63e7ddebbffe0c9e44b14d762889cdfdd62c6c3b) | 103 s |
-| [#23](https://github.com/AlexyaSnow/boisbriand-entraide/pull/23) | feat/administration-rbac | 15 | 52 | +3431 / −187 | [b3210ca](https://github.com/AlexyaSnow/boisbriand-entraide/commit/b3210ca8800b3ddfa994a1ddce6286bb4d261f02) | 66 s |
-| [#24](https://github.com/AlexyaSnow/boisbriand-entraide/pull/24) | docs/jalon3 | 5 | 11 | +548 / −0 | [48572bf](https://github.com/AlexyaSnow/boisbriand-entraide/commit/48572bf625f8215e60b5fca680dbc27f8cdb0829) | 5 s |
+| [#16](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/16) | feat/maintenance-autonome | 9 | 20 | +740 / −9 | [dc41101](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/dc4110147eba3220305a5b6e67c4f7fedadf82b9) | 148 s |
+| [#17](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/17) | feat/performance-medias | 3 | 7 | +189 / −11 | [d7af14c](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/d7af14ca811134a4e5f74dc8756104e361679c30) | 60 s |
+| [#18](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/18) | feat/recherche-annonces | 5 | 10 | +822 / −6 | [9ca37a7](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/9ca37a7223246e8c5bc04209b1a17153b36de481) | 67 s |
+| [#19](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/19) | fix/finalisation-maintenance | 4 | 17 | +559 / −6 | [b16cb4c](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/b16cb4cc6424c5cb0e03bcb072ab45934011512d) | 19 s |
+| [#20](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/20) | docs/bilan-maintenance | 1 | 2 | +126 / −0 | [2b80615](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/2b80615d032685661e705b4fe1b8a18c35256f2a) | 12 s |
+| [#21](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/21) | fix/hydratation-accueil | 5 | 9 | +182 / −91 | [0bb133c](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/0bb133cc1d5392973b37d38c9770e167a78a2b81) | 74 s |
+| [#22](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/22) | feat/seo-pwa | 1 | 14 | +269 / −0 | [63e7dde](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/63e7ddebbffe0c9e44b14d762889cdfdd62c6c3b) | 103 s |
+| [#23](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/23) | feat/administration-rbac | 15 | 52 | +3431 / −187 | [b3210ca](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/b3210ca8800b3ddfa994a1ddce6286bb4d261f02) | 66 s |
+| [#24](https://github.com/Akatsuki-Protocol/boisbriand-entraide/pull/24) | docs/jalon3 | 5 | 11 | +548 / −0 | [48572bf](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/48572bf625f8215e60b5fca680dbc27f8cdb0829) | 5 s |
 
 Les neuf descriptions de PR sont présentes dans les exports. Les décomptes de fichiers et de lignes additionnent les entrées listées par PR. Une ligne modifiée plusieurs fois peut donc réapparaître. La taille du diff ne mesure pas la difficulté.
 
@@ -36,7 +36,7 @@ La PR 18 crée le moteur et ses tests. La PR 23 touche de nouveau ces deux fichi
 
 ### Expérience du 12 décembre sur une copie isolée
 
-Source [56a5ffa](https://github.com/AlexyaSnow/boisbriand-entraide/commit/56a5ffa3ad674e3c6477091ba94fd3922502ae3a), Windows, Node 24.13.0 et Vitest 5.1.2 disponible localement. Le verrou de dépendances du commit indique Vitest 2.1.9, indisponible hors ligne. Les résultats ne reproduisent donc pas exactement la CI. Aucun accès PostgreSQL ou à la production.
+Source [56a5ffa](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/56a5ffa3ad674e3c6477091ba94fd3922502ae3a), Windows, Node 24.13.0 et Vitest 5.1.2 disponible localement. Le verrou de dépendances du commit indique Vitest 2.1.9, indisponible hors ligne. Les résultats ne reproduisent donc pas exactement la CI. Aucun accès PostgreSQL ou à la production.
 
 Les trois suites de référence totalisent 175 succès, dont 151 pour les [rôles](../tests/rbac.test.ts), 14 pour la [recherche](../tests/recherche.test.ts) et 10 pour la modération des résultats. Chaque variante ci-dessous modifie séparément la copie du moteur. Seule la suite de recherche est relancée sur ces variantes. Un échec indique ici que le test a détecté le changement volontaire.
 
@@ -46,7 +46,7 @@ Les trois suites de référence totalisent 175 succès, dont 151 pour les [rôle
 | Retrait du plafond de page | 1 | 1 |
 | Identifiant toujours croissant | 0 | 1 |
 
-Le test proposé appelle `construireRequete(normaliserRecherche({ tri: "recent" }))` et attend `[{ createdAt: "desc" }, { id: "desc" }]` dans `orderBy`. Après restauration du moteur, les trois suites réussissent à nouveau, 175/175 sans cet ajout et 176/176 avec lui. Le test supplémentaire reste une proposition séparée. Ces trois essais ciblés ne permettent pas d’estimer la couverture de l’application entière.
+Le test proposé appelle `construireRequete(normaliserRecherche({ tri: "recent" }))` et attend `[{ createdAt: "desc" }, { id: "desc" }]` dans `orderBy`. Le code d’origine suit cette convention ; l’ADR 005 exige un ordre déterministe sans préciser le sens du départage. L’absence d’échec sur la troisième variante révèle donc un comportement non contraint par les tests, et non une violation démontrée de l’ADR. Après restauration du moteur, les trois suites réussissent à nouveau, 175/175 sans cet ajout et 176/176 avec lui. Le test supplémentaire reste une proposition séparée. Ces trois essais ciblés ne permettent pas d’estimer la couverture de l’application entière.
 
 ## Pourquoi deux inventaires donnent-ils des totaux différents ?
 
@@ -66,6 +66,6 @@ La chronologie de décembre élargit la période et le périmètre. Elle compte 
 | Gouvernance et sécurité | licence, contributions et politique HTTP | 3 |
 | **Total** | **Du 3 au 9 décembre** | **115** |
 
-Le périmètre retenu pour le J3 regroupe donc 64 entrées, dont 13 de documentation supplémentaire. La continuité des travaux après le 4 décembre ne supprime pas la concentration du développement initial. Un meilleur suivi aurait consisté à consigner les incidents au moment du premier échec et à découper les validations au fil des semaines.
+Le périmètre retenu pour le J3 regroupe donc 64 entrées (51 de développement et documentation associée, 13 de documentation supplémentaire, fusions comprises). Ce décompte décrit les traces Git selon leur objet, pas 64 développements indépendants. La continuité des travaux après le 4 décembre ne supprime pas la concentration du développement initial. Un meilleur suivi aurait consisté à consigner les incidents au moment du premier échec et à découper les validations au fil des semaines.
 
 [Retour au billet](../blog/2026-12-04-developpement.md)
