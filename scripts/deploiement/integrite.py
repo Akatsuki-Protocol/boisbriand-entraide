@@ -1,12 +1,22 @@
 import hashlib
 import json
 import re
+import stat
 
 from pathlib import Path
 
 from scripts.deploiement.livraison import verifier_version
 
 SHA = re.compile(r"[0-9a-f]{40}")
+
+# Seules les entrées de cache des routes publiques constatées en
+# exploitation peuvent être omises, et uniquement si elles sont absentes
+# du manifeste original. Aucun répertoire complet n'est exempté.
+CACHE_ROUTES = re.compile(
+    r"\.next/server/route-cache/APP_ROUTE/[0-9a-f]{64}/\$"
+    r"/(?:manifest\.webmanifest|icon\.svg|favicon\.ico|"
+    r"robots\.txt|sitemap\.xml)\.(?:body|meta)"
+)
 
 def empreinte(fichier):
     h = hashlib.sha256()
@@ -17,7 +27,7 @@ def empreinte(fichier):
 
     return h.hexdigest()
 
-def inventaire(version):
+def inventaire(version, *, fichiers_attendus=None):
     version = Path(version).resolve(strict=True)
     verifier_version(version)
 
@@ -50,11 +60,29 @@ def inventaire(version):
             ):
                 continue
 
-            if p.is_symlink():
+            nom = str(relatif)
+            cache_variable = (
+                fichiers_attendus is not None
+                and nom not in fichiers_attendus
+                and CACHE_ROUTES.fullmatch(relatif.as_posix()) is not None
+            )
+            try:
+                mode = p.lstat().st_mode
+            except FileNotFoundError:
+                # Une entrée de cache non référencée peut disparaître
+                # pendant la vérification de santé en exploitation.
+                if cache_variable:
+                    continue
+                raise
+
+            if stat.S_ISLNK(mode):
                 raise ValueError("Lien inattendu")
 
-            if p.is_file():
-                resultat[str(relatif)] = empreinte(p)
+            if stat.S_ISREG(mode):
+                if not cache_variable:
+                    resultat[nom] = empreinte(p)
+            elif not stat.S_ISDIR(mode):
+                raise ValueError("Entree non reguliere: " + nom)
 
     return resultat
 
@@ -101,7 +129,9 @@ def inventaire_moteurs(version):
     return resultat
 
 
-def construire(version, revision, format_manifeste=2):
+def construire(
+    version, revision, format_manifeste=2, *, fichiers_attendus=None
+):
     version = Path(version)
 
     if not SHA.fullmatch(revision):
@@ -116,7 +146,9 @@ def construire(version, revision, format_manifeste=2):
     if format_manifeste not in (1, 2):
         raise ValueError("Format inconnu")
 
-    fichiers = dict(inventaire(version))
+    fichiers = dict(inventaire(
+        version, fichiers_attendus=fichiers_attendus
+    ))
 
     if format_manifeste == 2:
         fichiers.update(inventaire_moteurs(version))
@@ -128,15 +160,20 @@ def construire(version, revision, format_manifeste=2):
     }
 
 
-def verifier(version, manifeste, revision):
+def verifier(version, manifeste, revision, *, cache_routes_execution=False):
     if not isinstance(manifeste, dict):
         return False
 
     try:
+        attendus = manifeste.get("fichiers")
+        if not isinstance(attendus, dict):
+            return False
+
         return construire(
             version,
             revision,
-            manifeste.get("format")
+            manifeste.get("format"),
+            fichiers_attendus=attendus if cache_routes_execution else None
         ) == manifeste
     except (OSError, ValueError, TypeError):
         return False
