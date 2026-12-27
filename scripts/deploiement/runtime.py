@@ -131,7 +131,9 @@ def main():
     def health():
         version = (racine / "active").resolve(strict=True)
 
-        if not verifier_version_persistante(racine, version):
+        if not verifier_version_persistante(
+            racine, version, cache_routes_execution=True
+        ):
             return False
 
         return attendre_sante(

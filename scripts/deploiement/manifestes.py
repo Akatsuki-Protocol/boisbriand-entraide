@@ -62,7 +62,9 @@ def enregistrer(racine, version, manifeste):
     return cible
 
 
-def verifier_version_persistante(racine, version):
+def verifier_version_persistante(
+    racine, version, *, cache_routes_execution=False
+):
     try:
         version = Path(version).resolve(strict=True)
         cible = emplacement(racine, version)
@@ -73,7 +75,10 @@ def verifier_version_persistante(racine, version):
         sha = (version / ".revision").read_text().strip()
         manifeste = json.loads(cible.read_text())
 
-        return verifier(version, manifeste, sha)
+        return verifier(
+            version, manifeste, sha,
+            cache_routes_execution=cache_routes_execution
+        )
 
     except (OSError, ValueError, TypeError):
         return False

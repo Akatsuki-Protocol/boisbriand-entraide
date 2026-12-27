@@ -73,7 +73,9 @@ def main():
 
     active = (racine / "active").resolve(strict=True)
 
-    if not verifier_version_persistante(racine, active):
+    if not verifier_version_persistante(
+        racine, active, cache_routes_execution=True
+    ):
         raise ValueError("Reference de demarrage invalide")
 
     print(resultat, flush=True)
