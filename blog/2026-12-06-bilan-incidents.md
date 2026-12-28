@@ -4,6 +4,8 @@
 
 Ce bilan rassemble les difficultés documentées depuis le début du projet. Il ne constitue pas un journal contemporain des incidents.
 
+> **Liens ajoutés le 12 décembre** · Les seize renvois vers le [récit rétrospectif](2026-12-12-retour-incidents.md) complètent les pièces techniques du 6 décembre. [Désaccord initial sur la CI et clarification des lieux](2026-12-12-retour-incidents.md#cas-0).
+
 ## Rapports techniques
 
 ### INC-001 — Portabilité du moniteur
@@ -12,7 +14,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Injection des chemins système et gestion contrôlée des capteurs absents.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incident-portabilite-monitor.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-1) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incident-portabilite-monitor.md)
 
 ### INC-002 — Authentification Git
 
@@ -20,7 +22,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Distinguer identité Git et authentification auprès du dépôt distant.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/2026-12-03-authentification-git.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-2) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/2026-12-03-authentification-git.md)
 
 ### INC-003 — Compilation des polices
 
@@ -28,7 +30,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Utilisation de polices locales et validation par compilation de production.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/2026-12-03-compilation-polices.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-1) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/2026-12-03-compilation-polices.md)
 
 ### INC-004 — Contrôle des espaces Git
 
@@ -36,7 +38,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Correction et contrôle des différences Git.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/2026-12-03-controle-git.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-1) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/2026-12-03-controle-git.md)
 
 ### INC-005 — Désérialisation Prisma
 
@@ -44,7 +46,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Remplacement de `$queryRaw` par `$executeRaw` pour l'opération concernée.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/2026-12-04-prisma-verrou.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-2) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/2026-12-04-prisma-verrou.md)
 
 ### INC-006 — Faux négatif HTTP
 
@@ -52,7 +54,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Comparaison différentielle des sondes et adaptation du contrôle.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-002-sonde-http.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-3) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-002-sonde-http.md)
 
 ### INC-007 — Confinement Node.js
 
@@ -60,7 +62,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Adaptation des montages et de l'environnement d'exécution.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-003-confinement-node.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-4) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-003-confinement-node.md)
 
 ### INC-008 — Moteurs Prisma
 
@@ -68,7 +70,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Approvisionnement séparé des moteurs requis.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-004-moteurs-prisma.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-4) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-004-moteurs-prisma.md)
 
 ### INC-009 — Test dépendant du contexte
 
@@ -76,7 +78,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Reformulation du test autour de l'invariant réellement recherché.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-005-test-contextuel.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-4) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-005-test-contextuel.md)
 
 ### INC-010 — Approvisionnement hors ligne
 
@@ -84,7 +86,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Approvisionnement préalable et vérification cryptographique des ressources.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-006-approvisionnement.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-4) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-006-approvisionnement.md)
 
 ### INC-011 — Provenance Prisma
 
@@ -92,7 +94,7 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 **Réponse :** Comparaison des empreintes avec les valeurs publiées par l'éditeur. Ce contrôle établit une concordance d'intégrité, sans authentification indépendante de la provenance.
 
-[Rapport technique et limites](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-007-provenance-prisma.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-4) · [Rapport technique et limites](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/incidents/CD-007-provenance-prisma.md)
 
 ## Difficultés complémentaires
 
@@ -100,25 +102,25 @@ Ce bilan rassemble les difficultés documentées depuis le début du projet. Il 
 
 Indisponibilité de PostgreSQL. La cause initiale de l'arrêt reste inconnue.
 
-[Documentation associée](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-10-13-architecture-donnees.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-0) · [Documentation associée](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-10-13-architecture-donnees.md)
 
 ### Collision du port 3000
 
 Conflit de processus et indisponibilité HTTP. Ne pas assimiler disponibilité locale et publique.
 
-[Documentation associée](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-10-13-architecture-donnees.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-0) · [Documentation associée](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-10-13-architecture-donnees.md)
 
 ### Hydratation de l'accueil
 
 Correction et validation de la page d'accueil dans les conditions documentées.
 
-[Documentation associée](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/performance/2026-12-03-optimisation-accueil.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-5) · [Documentation associée](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/performance/2026-12-03-optimisation-accueil.md)
 
 ### Performance Lighthouse
 
 Résultats divergents selon le profil. Aucune amélioration causale globale démontrée.
 
-[Documentation associée](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/performance/2026-12-05-audit-bell.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-5) · [Documentation associée](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/performance/2026-12-05-audit-bell.md)
 
 ## Expérimentation abandonnée
 
@@ -126,13 +128,13 @@ Résultats divergents selon le profil. Aucune amélioration causale globale dém
 
 Expérimentation partiellement concluante, mais intégration de production non qualifiée. Abandon motivé par les coûts et la complexité.
 
-[Documentation associée](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/adr/010-abandon-wal.md)
+[Récit dans le blogue](2026-12-12-retour-incidents.md#cas-6) · [Documentation associée](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/docs/adr/010-abandon-wal.md)
 
 ## Billets historiques
 
-- [2026-09-28-fondations](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-09-28-fondations.md)
-- [2026-10-13-architecture-donnees](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-10-13-architecture-donnees.md)
-- [2026-12-04-developpement](https://github.com/AlexyaSnow/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-12-04-developpement.md)
+- [2026-09-28-fondations](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-09-28-fondations.md)
+- [2026-10-13-architecture-donnees](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-10-13-architecture-donnees.md)
+- [2026-12-04-developpement](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/4d432c45ad9394192de37424c1c1132737ba17ed/blog/2026-12-04-developpement.md)
 
 ## Limites
 
