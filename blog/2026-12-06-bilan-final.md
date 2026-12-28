@@ -6,6 +6,8 @@ Ce billet présente une synthèse rétrospective du projet.
 Il distingue les résultats observés, les interprétations
 et les limites des preuves disponibles.
 
+> **Ajout du 12 décembre** · [Évolution des échanges avec l’IA](#sessions-j4) · [Incidents](2026-12-06-bilan-incidents.md) · [Parcours et livraison](#livraison-j4)
+
 ## Intelligence artificielle : de la proposition à la preuve
 
 ### 1. Tâches confiées à l'intelligence artificielle
@@ -761,3 +763,83 @@ a reconnaitre les limites et a maitriser la complexite.
 La qualite d'une solution depend autant de ce que
 l'on peut demontrer que de ce que l'on parvient
 a construire.
+
+<a id="sessions-j4"></a>
+
+## Complément du 12 décembre 2026 — Comment ma façon de vérifier a changé
+
+Le bilan initial du 6 décembre reste daté. Les extraits ci-dessous ont été retrouvés depuis dans un export. La sélection, la mise en relation avec Git et la rédaction de ce complément ont bénéficié d’une assistance IA. Les commentaires sont rétrospectifs.
+
+### Septembre · Identifier la version relue
+
+Le [28 septembre](../docs/transcriptions/2026-09-28-ci.md), j’avais demandé qu’on vérifie seulement les écarts bloquants. L’assistant a signalé que la CI se limitait à la branche principale. Or le [commit 1af5dfa](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/1af5dfabfd375a18fec57a77c05cf0ed94fdd00f) portait déjà la correction. J’ai transmis une contre-analyse contenant le fragment de configuration. L’assistant a revu sa conclusion.
+
+Le moment décisif a été la confrontation des deux lectures. Le premier avis semblait précis parce qu’il citait une ligne de configuration. Il manquait la référence exacte du fichier lu. Dorénavant, une revue commence par le numéro de révision et le chemin du fichier. La [CI 241](https://github.com/Akatsuki-Protocol/boisbriand-entraide/actions/runs/49037417950) du 12 décembre fournit aussi un exemple observable de déclenchement sur une branche documentaire.
+
+### Octobre · Corriger un mot avant de modifier le modèle
+
+Dans la [relecture du 17 octobre](../docs/transcriptions/2026-10-17-lieux.md), j’ai demandé de séparer les exigences des suggestions et de citer les passages ambigus. Cette fois, le doute était utile. « Table de référence » pouvait laisser croire qu’un administrateur modifiait les lieux dans PostgreSQL. La liste autorisée est définie dans le code et le jeton conserve seulement un identifiant.
+
+Le [changement c7662ac](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/c7662acecf7096e681adc0a57ed2eba4066e6f15) clarifie le [billet d’architecture](2026-10-13-architecture-donnees.md). Il est postérieur à l’échange. La chronologie est compatible avec une correction rédactionnelle, sans permettre d’attribuer toute la décision à l’assistant.
+
+### Décembre · Définir ce qui pourrait contredire la réponse
+
+- **4 décembre.** Dans la [session Prisma](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/341f25407f147bfdb604974be9105ecc85d5c879/docs/transcriptions/2026-12-04-prisma.md), le contrôle de syntaxe a été répété. La question qui restait ouverte concernait l’exécution réelle du verrou. La recette PostgreSQL a ensuite exercé cinq conditions.
+- **5 décembre.** La [session de livraison](../docs/transcriptions/2026-12-05-livraison.md) contient deux résultats. Le premier rapporte une activation. Le suivant indique que la même version n’a pas été reconstruite. La différence entre ces deux vérifications importe autant que leur succès.
+- **6 décembre.** La [reprise Git](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/341f25407f147bfdb604974be9105ecc85d5c879/docs/transcriptions/2026-12-06-branche.md) a commencé par retrouver le billet et la PR existante avant d’envisager une nouvelle création.
+- **8 décembre.** Dans la [session sur la maquette](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/341f25407f147bfdb604974be9105ecc85d5c879/docs/transcriptions/2026-12-08-perimetre.md), j’ai refusé de rouvrir un choix graphique déjà arrêté. L’objectif immédiat était de corriger un écart dans le diff.
+
+La question que je garderais pour le prochain projet est simple. Si cette recommandation était fausse, quelle observation le montrerait ? Pour la CI, c’est le fichier associé au bon commit. Pour Prisma, c’est l’exécution dans la transaction. Pour la livraison, c’est la révision réellement active après la bascule.
+
+<a id="livraison-j4"></a>
+
+### Du commit à la livraison
+
+La [CI](https://github.com/Akatsuki-Protocol/boisbriand-entraide/blob/820a5d3500ee58d9f4370b394eee9fa37678ba87/.github/workflows/ci.yml) lance les tests et la compilation. Le [contrôleur](../scripts/deploiement/controleur.py) consulte la tête de main et sélectionne les exécutions associées au même SHA, à la branche main et à l’événement push. L’[agent](../scripts/deploiement/agent.py) contrôle la version candidate et renouvelle la vérification avant la bascule. La [décision d’architecture](../docs/adr/008-deploiement-controle.md) distingue la phase préparatoire de l’activation ultérieure.
+
+| Étape | Observation | Portée |
+|---|---|---|
+| 5 décembre, 18 h 32 au Québec | [Fusion de la PR 29](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/03f6dbb9598c75675105ed33df6b51fc3d67fe80) et [CI 169 réussie](https://github.com/Akatsuki-Protocol/boisbriand-entraide/actions/runs/47582938954) | Le SHA complet de la CI correspond à celui de la fusion. |
+| 18 h 52 | Le retour XXL-05D mentionne 03f6dbb, une transaction confirmée et 577 secondes. | Livraison rapportée après activation de la minuterie. Le message donne un SHA abrégé. |
+| 18 h 55 | Le retour XXL-05E indique HTTP valide, sans reconstruction ni redémarrage. | Contrôle d’idempotence rapporté. |
+| 5 décembre, 23 h 50, puis 6 décembre, 0 h 04 | [PR 30](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/21b162d241193e288c52d51c345cc3752124493b), [CI 176](https://github.com/Akatsuki-Protocol/boisbriand-entraide/actions/runs/47610168207) et retour XXL-13A pour 21b162d24119. | Après la fusion, la CI de main était en attente. Le retour suivant rapporte la version active, sans déclenchement manuel, et quatre contrôles HTTP réussis. Le journal brut du service reste à confronter à ce retour. |
+| 10 décembre | [CI 240 réussie](https://github.com/Akatsuki-Protocol/boisbriand-entraide/actions/runs/48626714981) pour 820a5d3 sur main. | La CI confirme le succès des vérifications pour ce commit. |
+| 14 décembre 2026, 16 h 20 au Québec | Le contrôle J4-CD-01 sur le Raspberry Pi a relevé la même révision [820a5d3](https://github.com/Akatsuki-Protocol/boisbriand-entraide/commit/820a5d3500ee58d9f4370b394eee9fa37678ba87) dans la livraison active et sur `main`. | La transaction était confirmée et la version candidate correspondait à la version active. La minuterie et les deux services étaient actifs. Les accès local et public ont répondu HTTP 200. |
+
+Selon le retour de terminal J4-CD-01 du 14 décembre, la révision, le lien actif et le journal de transaction ont été relus en fin de vérification et sont restés stables. Ce résultat rapporté relie la CI 240 à la version déclarée active sur le Pi à cette date. Les réponses HTTP attestent la disponibilité des pages consultées à ce moment, sans identifier le code chargé en mémoire ni garantir sa disponibilité ultérieure.
+
+La minuterie examine la dernière révision disponible. Une révision intermédiaire peut être dépassée avant la décision. Les traces permettent d’examiner la logique et deux livraisons rapportées. Elles ne permettent pas de certifier une activation distincte pour chacun des envois.
+
+### Parcours publics revus le 12 décembre
+
+Depuis [l’accueil](https://entraideboisbriand.com/), le filtre Vêtement a donné une liste vide et la réinitialisation a rétabli l’annonce visible. Les formulaires d’offre et de besoin se sont ouverts. Les pages Messages et Mes lieux ont présenté une invitation à se connecter. Aucun contenu n’a été envoyé. La connexion Google, l’acceptation d’une offre et la clôture d’un échange restent hors de cette vérification.
+
+### Une annonce peut-elle être acceptée deux fois ?
+
+Les essais publics s’arrêtaient au formulaire. Pour examiner la suite sans créer de données sur le site, nous avons exécuté les actions serveur dans un environnement isolé le 12 décembre. La session, les opérations de base de données, les redirections et le cache étaient simulés en mémoire. Les fonctions du projet décidaient des autorisations et des transitions.
+
+Le point délicat est la réservation. Dans [l’action d’acceptation](../src/actions/accepter.ts), une annonce doit encore être ouverte, visible et attribuée à la personne qui accepte. La création de l’échange dépend d’une unique mise à jour réussie. Dans les essais, une deuxième acceptation successive a été refusée et un seul échange subsistait. Deux requêtes simultanées sur PostgreSQL restent un cas distinct.
+
+| Situation vérifiée | Résultat observé |
+|---|---|
+| Offre puis besoin, avec remise ou annulation | Les quatre combinaisons ont respecté les rôles, la réservation, le choix du lieu et la fermeture. |
+| Tiers, puis participants après clôture | Les tentatives d’écriture et de modification du lieu ont été refusées. |
+| Absence de session | Aucune annonce créée. |
+| Répondant suspendu ou annonce masquée avant acceptation | Aucun échange créé. |
+
+Les 31 tests existants et les sept nouveaux scénarios ont réussi. Les nouveaux scénarios restent des essais locaux réalisés avec assistance IA. Ils ne font pas partie de la CI publiée. Les actions [de messagerie](../src/actions/message.ts) et [de clôture](../src/actions/cloturer.ts) ont été exercées sans navigateur. Une connexion Google réelle, les verrous SQL et les effets de bord de Next.js restent hors de cette expérience.
+
+### Une CI verte autorise-t-elle toujours une livraison ?
+
+Le [test de la politique de livraison](../tests/deploiement/test_politique.py) a réussi ses 24 sous-scénarios. Une exécution réussie sur une autre branche ne suffit pas. Lorsque la tentative pertinente la plus récente est en attente, la [politique](../scripts/deploiement/politique.py) attend également. Cette distinction explique pourquoi la réussite de la CI documentaire du J3 ne constitue pas une livraison sur main.
+
+Les essais ont utilisé les sources de 56a5ffa. Aucun des 25 chemins du dépôt employés pour ces deux vérifications ne figure parmi les 19 fichiers du [diff vers 820a5d3](https://github.com/Akatsuki-Protocol/boisbriand-entraide/compare/56a5ffa3ad674e3c6477091ba94fd3922502ae3a...820a5d3500ee58d9f4370b394eee9fa37678ba87). Les dépendances ont évolué. Node 24.13.0 et Vitest 5.1.2 ont été utilisés localement, alors que le verrou de la révision testée indique Vitest 2.1.9. Ces résultats ne reproduisent donc pas exactement l’environnement de production.
+
+
+[Retour sur les incidents et leurs coûts](2026-12-06-bilan-incidents.md) · [Guide des preuves](../docs/jalon4/index.md)
+
+## Relecture du 27 décembre 2026
+
+Cette relecture documentaire a bénéficié d'une assistance IA. La branche principale correspond toujours à la révision `820a5d3500ee58d9f4370b394eee9fa37678ba87` au moment du contrôle. Les exécutions GitHub Actions 169, 176, 240 et 241 ont été retrouvées avec une conclusion de réussite sur leurs révisions respectives. Les suites Python de politique et de contrôle de livraison de la révision de main ont été réexécutées dans une copie isolée : 13 tests réussis, dont un test comprenant 24 sous-scénarios. Ces tests emploient des réponses simulées et des fichiers temporaires ; ils ne déclenchent aucun déploiement réel.
+
+Les observations de production du 14 décembre demeurent historiques. La disponibilité publique et le parcours authentifié nécessitent une vérification distincte avant remise.
