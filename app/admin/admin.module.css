@@ -2,7 +2,7 @@
   max-width: 1120px;
   margin: 2rem auto;
   padding: 0 1rem 2rem;
-  color: #1b2419;
+  color: var(--encre);
   overflow-wrap: anywhere;
 }
 
@@ -36,17 +36,17 @@
   flex-wrap: wrap;
   gap: .5rem;
   margin: 1.25rem 0;
-  border-bottom: 1px solid #ddd2c0;
+  border-bottom: 1px solid var(--ligne);
 }
 
 .navigation a {
   padding: .75rem 1rem;
-  color: #1c3d2a;
+  color: var(--vert);
   text-decoration: none;
 }
 
 .navigation a[aria-current="page"] {
-  border-bottom: 3px solid #1c3d2a;
+  border-bottom: 3px solid var(--vert);
   font-weight: 700;
 }
 
@@ -59,8 +59,8 @@
 
 .carte {
   min-width: 0;
-  background: #fffdf8;
-  border: 1px solid #ddd2c0;
+  background: var(--blanc);
+  border: 1px solid var(--ligne);
   border-radius: 10px;
   padding: 1rem;
 }
@@ -68,7 +68,7 @@
 .carte strong {
   display: block;
   font-size: 2rem;
-  color: #1c3d2a;
+  color: var(--vert);
 }
 
 .carte h3 {
@@ -105,16 +105,16 @@
   max-width: 100%;
   min-width: 0;
   padding: .65rem;
-  border: 1px solid #777;
+  border: 1px solid var(--muet);
   border-radius: 6px;
   font: inherit;
-  background: #fffdf8;
-  color: #1b2419;
+  background: var(--blanc);
+  color: var(--encre);
 }
 
 .admin button {
-  background: #1c3d2a;
-  color: #fffdf8;
+  background: var(--vert);
+  color: var(--papier);
   border: 0;
   border-radius: 6px;
   padding: .7rem 1rem;
@@ -144,7 +144,7 @@
 }
 
 .admin :focus-visible {
-  outline: 3px solid #946000;
+  outline: 3px solid var(--accent-focus);
   outline-offset: 3px;
 }
 
